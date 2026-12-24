@@ -1,0 +1,12 @@
+Umoja Community — Ship It release pack
+
+This is a deployment/documentation starter pack, not a copy of the full application.
+Merge/copy the relevant files into the existing cohort repository after checking paths,
+package scripts, module IDs, API routes, and event names.
+
+Important:
+- Replace YOUR-API-SERVICE and YOUR-VERCEL-APP placeholders.
+- Verify the actual monorepo root directories and package scripts.
+- Confirm whether the instructor expects four modules or all five named capabilities.
+- Do not commit production secrets.
+- Do not state that a live deployment passed until you have performed the checks.

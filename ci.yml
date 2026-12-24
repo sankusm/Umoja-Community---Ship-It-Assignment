@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # These workspace commands work when the root package.json declares npm workspaces.
+      # If the cohort repo uses separate package.json files, replace these with the
+      # exact install/build/test commands for apps/api and apps/web.
+      - name: Build workspaces
+        run: npm run build --workspaces --if-present
+
+      - name: Run tests
+        run: npm test --workspaces --if-present

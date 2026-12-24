@@ -1,0 +1,21 @@
+# Optional Render Blueprint reference.
+# Confirm the actual root directory and scripts in the repository before using.
+services:
+  - type: web
+    name: umoja-community-api
+    runtime: node
+    rootDir: apps/api
+    buildCommand: npm install && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ENABLED_MODULES
+        value: ""
+      - key: WEB_URL
+        value: https://YOUR-VERCEL-APP.vercel.app
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
